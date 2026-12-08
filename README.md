@@ -8,7 +8,25 @@ Projeto aplicado da disciplina de Aprendizagem de Máquina Supervisionada (UFPB/
 - **Problema:** o laboratório não usa o volume mensal de exames, que já fica registrado no sistema, e às vezes falta tempo para dar conta de tudo.
 - **Decisão apoiada:** a organização do trabalho do mês, feita pelo demandante no início de cada mês.
 - **Alvo:** quantidade de exames recebidos por policlínica ou USF em cada mês (unidade × mês).
-- **Fontes:** relatórios enviados pelo demandante (ainda não recebidos). Enquanto isso, o código roda com dados sintéticos, identificados como demonstração.
+- **Fontes:** planilha `dados/bruto/dados_lapae.xlsx`, enviada pelo demandante: exames por série (São Lucas, Roseane Dore, Maurílio de Almeida, Viver Mais, SUS e Particulares) e mês, de ago/2025 a set/2026.
+
+## MVP (Entrega 7, versão do Demo Day: tag `v1.0-demo`)
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+O navegador abre em `http://localhost:8501`. A tela:
+
+- recebe o **mês a prever** e, opcionalmente, uma planilha atualizada no mesmo formato de `dados_lapae.xlsx`; o modelo é treinado só com os meses **anteriores** ao mês escolhido;
+- devolve o **total previsto** do mês com faixa provável, a previsão **por série** com faixa e erro típico, e a comparação com as regras simples (média do treino e repetir o mês anterior);
+- mostra a **capacidade** (1.850 exames/mês) e os custos **B** e **C**, editáveis, com a chance de passar da capacidade, o limiar t* = C/(B+C) e a recomendação de planejar reforço ou não;
+- explica cada previsão em relação ao mês anterior e à média dos últimos 3 meses;
+- exibe as limitações e as condições de uso no rodapé.
+
+Escolher um mês já fechado (por exemplo, setembro/2026) mostra também quanto de fato chegou, para conferência.
+A lógica fica em `src/mvp.py` e é testada em `tests/test_mvp.py`; `app.py` só monta a tela.
 
 ## Equipe
 
@@ -19,9 +37,10 @@ Vítor Batista, Marcello Siqueira e Ricardo César. Demandante: Frederico Torres
 ```
 .
 ├── README.md
+├── app.py                    # MVP (Streamlit): streamlit run app.py
 ├── requirements.txt          # dependências com versões
 ├── dados/
-│   ├── bruto/                # relatórios originais (não versionados; ver LEIAME.md)
+│   ├── bruto/                # planilha do demandante (dados_lapae.xlsx) e LEIAME.md
 │   └── processado/           # base analítica gerada pelo notebook 01
 ├── notebooks/
 │   ├── 01_auditoria.ipynb          # inspeção, limpeza, contagens e base mensal
@@ -32,7 +51,7 @@ Vítor Batista, Marcello Siqueira e Ricardo César. Demandante: Frederico Torres
 ├── src/                      # funções reutilizadas pelo pipeline (executar.py roda tudo)
 ├── tests/                    # testes do pipeline e da modelagem (dados sintéticos)
 ├── resultados/               # tabelas geradas por src.executar (demo/ versionado; real/ fora do Git)
-└── docs/                     # dicionário, Entregas 3 e 4, relatório preliminar e checklist da Entrega 6
+└── docs/                     # dicionário, documentos das Entregas 3, 4, 6 e 7
 ```
 
 ## Como executar
@@ -73,11 +92,12 @@ Todos os caminhos são relativos à raiz do repositório.
 |---|---|
 | Escuta do demandante e Canvas de ML (Entrega 3) | Concluída |
 | Contrato de dados, pipeline e testes (Entrega 4) | Pipeline e testes prontos com dados sintéticos |
-| Execução com dados reais e baseline real | Pendente dos relatórios do demandante |
-| Modelagem, limiar, erros, equidade e relatório preliminar (Entrega 6) | Código e rascunho prontos; números reais dependem dos relatórios |
-| Devolutiva ao laboratório | Pendente |
+| Execução com dados reais e baseline real | Concluída (planilha de ago/2025 a set/2026) |
+| Modelagem, limiar, erros, equidade e relatório preliminar (Entrega 6) | Concluída |
+| MVP e validação com o demandante (Entrega 7) | MVP congelado na tag `v1.0-demo` |
+| Entrega final (Entrega 8) | Pendente |
 
 ## Dados e privacidade
 
 Só contagens agregadas por unidade e mês, sem identificação de pacientes. Por serem dados de saúde, o acesso e o uso dependem de
-autorização do laboratório e seguem a LGPD. Relatórios originais não são versionados (`.gitignore`).
+autorização do laboratório e seguem a LGPD. A planilha agregada é publicada no repositório com autorização do demandante.
