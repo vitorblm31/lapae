@@ -1,9 +1,5 @@
-# Dados de saúde de terceiros: nunca versionar os relatórios originais
-dados/bruto/*
-!dados/bruto/LEIAME.md
-
-# Bases derivadas dos relatórios reais ficam fora do Git até haver autorização do demandante.
-# A base de demonstração (sintética) pode ser versionada.
+# A planilha agregada do LAPAE é versionada com autorização do demandante.
+# Bases geradas a partir dela são recriadas pelo código.
 dados/processado/*
 !dados/processado/.gitkeep
 !dados/processado/*_DEMO.csv
