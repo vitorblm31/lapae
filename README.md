@@ -10,7 +10,7 @@ Projeto aplicado da disciplina de Aprendizagem de Máquina Supervisionada (UFPB/
 - **Alvo:** quantidade de exames recebidos por policlínica ou USF em cada mês (unidade × mês).
 - **Fontes:** planilha `dados/bruto/dados_lapae.xlsx`, enviada pelo demandante: exames por série (São Lucas, Roseane Dore, Maurílio de Almeida, Viver Mais, SUS e Particulares) e mês, de ago/2025 a set/2026.
 
-## MVP (Entrega 7, versão do Demo Day: tag `v1.0-demo`)
+## MVP (versão final: tag `v1.0-final`)
 
 ```bash
 pip install -r requirements.txt
@@ -28,9 +28,17 @@ O navegador abre em `http://localhost:8501`. A tela:
 Escolher um mês já fechado (por exemplo, setembro/2026) mostra também quanto de fato chegou, para conferência.
 A lógica fica em `src/mvp.py` e é testada em `tests/test_mvp.py`; `app.py` só monta a tela.
 
-## Equipe
+## Equipe e quem fez o quê
 
-Vítor Batista, Marcello Siqueira e Ricardo César. Demandante: Frederico Torres (LAPAE).
+Demandante: Frederico Torres (LAPAE).
+
+| Integrante | Contribuição |
+|---|---|
+| Vítor Batista | Contato com o demandante, estudo dos modelos, codificação do pipeline e do MVP, dados e demonstração |
+| Marcello Siqueira | Estudo dos modelos (comparação, validação e resultados) e revisão geral |
+| Ricardo César | Organização dos dados (contrato e formulação) e revisão |
+
+O detalhamento, com referência aos commits, está em `05_contribuicoes.pdf` no pacote final da Entrega 8.
 
 ## Estrutura
 
@@ -50,7 +58,7 @@ Vítor Batista, Marcello Siqueira e Ricardo César. Demandante: Frederico Torres
 │   └── 05_erros_equidade.ipynb     # erros por faixa, perfil e grupo; equidade e proxies
 ├── src/                      # funções reutilizadas pelo pipeline (executar.py roda tudo)
 ├── tests/                    # testes do pipeline e da modelagem (dados sintéticos)
-├── resultados/               # tabelas geradas por src.executar (demo/ versionado; real/ fora do Git)
+├── resultados/               # tabelas geradas por python -m src.executar (não versionadas; recriadas pelo código)
 └── docs/                     # dicionário, documentos das Entregas 3, 4, 6 e 7
 ```
 
@@ -72,6 +80,9 @@ python -m src.relatorio            # regera docs/E06_equipeXX_relatorio_prelimin
 ```
 Os notebooks 03 a 05 rodam do mesmo modo (`nbconvert --execute`); o 03 deve rodar antes do 04 e do 05.
 
+Ordem de ponta a ponta: `pytest` → notebook 01 (gera `dados/processado/base_mensal.csv`) → `python -m src.executar` (ou notebooks 02 e 03) → notebooks 04 e 05 → `streamlit run app.py`.
+Sementes fixas (`SEMENTE = 42` em `src/config.py`) em todos os modelos e na geração de dados sintéticos.
+
 Sem arquivos em `dados/bruto/`, os notebooks rodam em **modo demonstração** (dados sintéticos) e mostram um aviso.
 Nenhum resultado desse modo é resultado do projeto. Com os relatórios reais na pasta, o mesmo código usa os dados reais.
 Todos os caminhos são relativos à raiz do repositório.
@@ -86,6 +97,13 @@ Todos os caminhos são relativos à raiz do repositório.
 - **Regra de escolha:** o modelo só substitui o baseline se reduzir o MAE em pelo menos 10% e não piorar o erro do total mensal [H].
 - **Limiar:** decisão derivada "reforçar o mês se P(total > k) ≥ t\* = C/(B+C)"; B e C ainda são hipótese [L].
 
+## Arquivos de versões anteriores (histórico)
+
+`notebooks/03_modelo.ipynb`, `src/modelo.py`, `src/backtest.py`, `src/diagnostico.py` e os arquivos `dados/processado/previsao_2027_*.csv`,
+`baselines_validacao.csv` e `resultados.json` são da primeira abordagem (Entregas 4 e 5): Ridge sobre o desvio relativo à média de cada
+série e previsão de ago a dez/2027. Essa abordagem foi substituída (ver relatório final, apêndice de abordagens descartadas) e esses arquivos
+dependem da versão do código daquela época. Para reproduzi-los: `git checkout 6bb8304`. Eles não fazem parte do pipeline atual.
+
 ## Status
 
 | Etapa | Situação |
@@ -94,8 +112,8 @@ Todos os caminhos são relativos à raiz do repositório.
 | Contrato de dados, pipeline e testes (Entrega 4) | Pipeline e testes prontos com dados sintéticos |
 | Execução com dados reais e baseline real | Concluída (planilha de ago/2025 a set/2026) |
 | Modelagem, limiar, erros, equidade e relatório preliminar (Entrega 6) | Concluída |
-| MVP e validação com o demandante (Entrega 7) | MVP congelado na tag `v1.0-demo` |
-| Entrega final (Entrega 8) | Pendente |
+| MVP e validação com o demandante (Entrega 7) | Concluída; MVP demonstrado em 10/12/2026 |
+| Entrega final (Entrega 8) | Concluída; versão final na tag `v1.0-final` |
 
 ## Dados e privacidade
 

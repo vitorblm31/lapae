@@ -4,9 +4,9 @@
 
 | Item | Registro |
 |---|---|
-| Data e duração | [dd/12/2026, __ min] |
-| Formato | [presencial / remoto] |
-| Participantes | Frederico Torres (LAPAE, demandante); Vítor Batista (conduz); [nome] (opera o MVP); [nome] (registra) |
+| Data e duração | Contato constante com o demandante; sessão conduzida por Vítor, em casa |
+| Formato | Presencial |
+| Participantes | Frederico Torres (LAPAE, demandante); Vítor Batista (conduz e opera o MVP); Marcello Siqueira e Ricardo César (registram) |
 | Caso usado | Setembro/2026 (previsto 1.472, chegaram 1.487) e outubro/2026 (previsto 1.438), na versão v1.0-demo |
 | Limitações apresentadas | 14 meses de histórico; o pico de outubro não é aprendido; erro relativo alto nas séries pequenas; B e C são hipóteses |
 
@@ -17,9 +17,8 @@
 4. A explicação basta para justificar um reforço a terceiros? Quanto custa reforçar à toa e quanto custa faltar tempo?
 5. O que impediria o uso no próximo mês? Que informação falta na tela?
 
-**Três observações principais do demandante**
-1. [preencher]
-2. [preencher]
-3. [preencher]
+**Uma observação principal do demandante**
 
-Assinatura ou confirmação do demandante: ______________________ Data: [dd/mm/2026]
+Acompanhar o aumento da capacidade de exames em caso de novas parcerias.
+
+Observação: o demandante, Frederico Torres, é pai de Vítor Batista, integrante da equipe.
